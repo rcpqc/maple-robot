@@ -90,8 +90,9 @@ scripts:
         options:
           副本名: 玩具城
       - name: 每日领主
+        condition: weekday==1 || weekday==3 || weekday==5
         options:
-          副本名: 班雷昂
+          副本名: 扎昆
       - name: 分解装备
         condition: weekday==2 || weekday==5
       # - name: 分享图片
@@ -141,8 +142,9 @@ scripts:
         options:
           副本名: 武陵桃源
       - name: 每日领主
+        condition: weekday==1 || weekday==3 || weekday==5
         options:
-          副本名: 班雷昂
+          副本名: 扎昆
       - name: 分解装备
         condition: weekday==2 || weekday==5
       # - name: 分享图片
@@ -193,8 +195,9 @@ scripts:
         options:
           副本名: 武陵桃源
       - name: 每日领主
+        condition: weekday==1 || weekday==3 || weekday==5
         options:
-          副本名: 班雷昂
+          副本名: 扎昆
       - name: 领取日常奖励
       - name: 领取公会奖励
 

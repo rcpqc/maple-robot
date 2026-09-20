@@ -495,6 +495,7 @@ func smhfb(ctx context.Context) {
 }
 
 // 每日领主
+// 支持配置多个副本（逗号分隔），按顺序依次挑战，最后批量快速通关
 func mrlz(ctx context.Context) {
 	LabelWait(ctx, "世界-电量", 5*time.Second)
 	LabelWaitClick(ctx, "世界-导航", 5*time.Second)
@@ -503,26 +504,36 @@ func mrlz(ctx context.Context) {
 	LabelWait(ctx, "日常-进度", 5*time.Second)
 	LabelClick(ctx, "日常-简化模式9号")
 	LabelWait(ctx, "每日领主-教程", 5*time.Second)
-	if fbName := config.GetTaskOptions(ctx, "副本名"); fbName != "" {
+
+	// 副本名支持逗号分隔: "班雷昂,暗黑龙王"
+	fbList := strings.Split(config.GetTaskOptions(ctx, "副本名"), ",")
+	for _, fbName := range fbList {
+		if fbName == "" {
+			continue
+		}
+		log.Info(ctx, "每日领主挑战", "副本", fbName)
 		LabelClick(ctx, "每日领主-"+fbName)
 		time.Sleep(time.Second)
+		ix.Swipe(ix.Position{X: 205, Y: 109}, ix.Position{X: 205, Y: 419}, 1500)
+		time.Sleep(2 * time.Second)
+		pos, ok := ix.FindPixelInColumn(205, ix.Color{R: 82, G: 32, B: 18}, 5)
+		if ok {
+			log.Info(ctx, "查找像素", "pos", pos)
+			ix.Tap(pos)
+		} else {
+			log.Info(ctx, "查找像素", "未找到")
+		}
+		LabelWaitClick(ctx, "每日领主-入场", time.Second)
+		if LabelCheck(ctx, "每日领主-跳过确定") {
+			LabelClick(ctx, "每日领主-跳过确定-确定")
+		}
+		LabelWait(ctx, "副本-退出", 60*time.Second)
+		LabelWaitClick(ctx, "每日领主-副本-返回菜单", 120*time.Second)
+		// 等待返回每日领主主界面
+		LabelWait(ctx, "每日领主-批量快速通关", 5*time.Second)
 	}
-	ix.Swipe(ix.Position{X: 205, Y: 109}, ix.Position{X: 205, Y: 419}, 1500)
-	pos, ok := ix.FindPixelInColumn(205, ix.Color{R: 82, G: 32, B: 18}, 5)
-	if ok {
-		log.Info(ctx, "查找像素", "pos", pos)
-		ix.Tap(pos)
-	} else {
-		log.Info(ctx, "查找像素", "未找到")
-	}
-	LabelWaitClick(ctx, "每日领主-入场", time.Second)
-	if LabelCheck(ctx, "每日领主-跳过确定") {
-		LabelClick(ctx, "每日领主-跳过确定-确定")
-	}
-	LabelWait(ctx, "副本-退出", 60*time.Second)
-	LabelWaitClick(ctx, "每日领主-副本-返回菜单", 120*time.Second)
-	LabelWait(ctx, "每日领主-批量快速通关", 5*time.Second)
-	LabelWaitClick(ctx, "每日领主-批量快速通关", 5*time.Second)
+
+	LabelClick(ctx, "每日领主-批量快速通关")
 	LabelWaitClick(ctx, "每日领主-批量快速通关-快速通关", 5*time.Second)
 	log.Info(ctx, "任务入场")
 	BackWorld(ctx)
