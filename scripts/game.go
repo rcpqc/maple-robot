@@ -486,6 +486,16 @@ func smhfb(ctx context.Context) {
 	LabelClick(ctx, "导航-日常")
 	LabelWait(ctx, "日常-进度", 5*time.Second)
 	LabelClick(ctx, "日常-简化模式8号")
+	// 副本名可选, 不填则直接快速组队
+	if fbName := config.GetTaskOptions(ctx, "副本名"); fbName != "" {
+		// 安哈因防御战在列表第5位, 需先向左滑动才能看到
+		if fbName == "安哈因防御战" {
+			ix.Swipe(ix.Position{X: 900, Y: 120}, ix.Position{X: 420, Y: 120}, 500)
+			time.Sleep(time.Second)
+		}
+		LabelClick(ctx, "神秘河副本-"+fbName)
+		time.Sleep(time.Second)
+	}
 	LabelWaitClick(ctx, "神秘河副本-快速组队", 5*time.Second)
 	LabelWaitClick(ctx, "神秘河副本-快速组队-入场确认", 5*time.Second)
 	LabelWait(ctx, "副本-退出", 120*time.Second)

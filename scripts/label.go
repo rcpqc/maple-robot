@@ -169,6 +169,7 @@ var labels = map[string]*Label{
 	"材料副本-龙之峡谷":      {ix.Position{X: 72, Y: 345}, ix.Color{}, time.Second},
 	"材料副本-玩具城":       {ix.Position{X: 72, Y: 395}, ix.Color{}, time.Second},
 	"材料副本-武陵桃源":      {ix.Position{X: 72, Y: 445}, ix.Color{}, time.Second},
+	"材料副本-消亡旅途":      {ix.Position{X: 72, Y: 495}, ix.Color{}, time.Second},
 	"材料副本-入场":        {ix.Position{X: 830, Y: 500}, ix.ColorButtonOrange, time.Second},
 	"材料副本-入场-确定":     {ix.Position{X: 560, Y: 400}, ix.ColorButtonOrange, time.Second},
 	"材料副本-进入副本-全部解除": {ix.Position{X: 843, Y: 426}, ix.ColorButtonWine, time.Second},
@@ -256,6 +257,12 @@ var labels = map[string]*Label{
 	"神秘河副本-快速组队":      {ix.Position{X: 800, Y: 500}, ix.ColorButtonOrange, time.Second},
 	"神秘河副本-快速组队-入场确认": {ix.Position{X: 550, Y: 400}, ix.ColorButtonOrange, time.Second},
 	"神秘河副本-副本结算-退出":   {ix.Position{X: 250, Y: 500}, ix.ColorButtonBlue, 5 * time.Second},
+	// 神秘河副本列表 (安哈因防御战需先向右滑动才能看到)
+	"神秘河副本-艾尔达光谱":  {ix.Position{X: 130, Y: 120}, ix.Color{}, time.Second},
+	"神秘河副本-饥饿的穆托":  {ix.Position{X: 370, Y: 120}, ix.Color{}, time.Second},
+	"神秘河副本-午夜追踪者":  {ix.Position{X: 610, Y: 120}, ix.Color{}, time.Second},
+	"神秘河副本-灵魂拯救者":  {ix.Position{X: 850, Y: 120}, ix.Color{}, time.Second},
+	"神秘河副本-安哈因防御战": {ix.Position{X: 610, Y: 120}, ix.Color{}, time.Second},
 
 	// 梦之操纵者
 	"梦之操纵者-入场": {ix.Position{X: 830, Y: 499}, ix.ColorButtonOrange, time.Second},

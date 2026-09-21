@@ -5,9 +5,9 @@ roles:
   - class: 冰雷魔导师
     script: bin
   - class: 爆莉萌灵使
-    script: 200x
+    script: 205
   - class: 古迹猎人
-    script: 200x
+    script: 205
   - class: 暗隐双刀
   - class: 火毒魔导师
   - class: 战神
@@ -69,8 +69,6 @@ scripts:
           标签位置: 倒数3号
           关卡: 隐匿痕迹
       - name: 宝石副本
-        options:
-          难度: 超难
       - name: 武陵道场
         condition: weekday>=1 && weekday<=4
       - name: 精英副本
@@ -87,8 +85,6 @@ scripts:
           最大切换: 2
           最大接受: 3
       - name: 材料副本
-        options:
-          副本名: 玩具城
       - name: 每日领主
         condition: weekday==1 || weekday==3 || weekday==5
         options:
@@ -102,8 +98,8 @@ scripts:
       - name: 领取日常奖励
       - name: 领取公会奖励
 
-  # ====== 200x 组 ======
-  200x:
+  # ====== 205 组 ======
+  205:
     tasks:
       - name: 送人气
       - name: 公会签到
@@ -111,13 +107,13 @@ scripts:
       - name: 神秘河日常
       - name: 神秘河副本
         condition: weekday==((index/100-1)%5)+1
+        options:
+          副本名: 饥饿的穆托
       - name: 怪物乐园跳关
         options:
           标签位置: 倒数3号
           关卡: 隐匿痕迹
       - name: 宝石副本
-        options:
-          难度: 绝望
       - name: 宝石副本
         alias: 特殊宝石副本
         options:
@@ -127,7 +123,7 @@ scripts:
         condition: weekday>=1 && weekday<=4
       - name: 精英副本
         options:
-          副本名: 驮狼雪人
+          副本名: 阿勒玛
       - name: 奈特的金字塔
       - name: 购买委托书
         condition: weekday==1
@@ -139,8 +135,6 @@ scripts:
           最大切换: 2
           最大接受: 3
       - name: 材料副本
-        options:
-          副本名: 武陵桃源
       - name: 每日领主
         condition: weekday==1 || weekday==3 || weekday==5
         options:
@@ -163,13 +157,13 @@ scripts:
       - name: 神秘河日常
       - name: 神秘河副本
         condition: weekday==((index/100-1)%5)+1
+        options:
+          副本名: 午夜追踪者
       - name: 怪物乐园跳关
         options:
           标签位置: 倒数3号
           关卡: 隐匿痕迹
       - name: 宝石副本
-        options:
-          难度: 绝望
       - name: 宝石副本
         alias: 特殊宝石副本
         options:
@@ -192,8 +186,6 @@ scripts:
           最大接受: 3
       - name: 金钩海兵王
       - name: 材料副本
-        options:
-          副本名: 武陵桃源
       - name: 每日领主
         condition: weekday==1 || weekday==3 || weekday==5
         options:
