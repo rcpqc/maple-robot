@@ -86,6 +86,8 @@ func Start(addr string, logHub *LogHub, runner *Runner, auth *config.AuthConfig)
 	mux.HandleFunc("/api/tap", handleTap)
 	mux.HandleFunc("/api/swipe", handleSwipe)
 	mux.HandleFunc("/api/key", handleKey)
+	mux.HandleFunc("/api/stop-app", handleStopApp)
+	mux.HandleFunc("/api/restart-app", handleRestartApp)
 	mux.HandleFunc("/api/info", handleInfo)
 	mux.HandleFunc("/api/start", func(w http.ResponseWriter, r *http.Request) {
 		handleStart(w, r, runner)
@@ -245,6 +247,32 @@ func handleInfo(w http.ResponseWriter, r *http.Request) {
 	resp := infoResp{Width: wd, Height: ht}
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(resp)
+}
+
+// ---- 游戏进程控制 ----
+
+func handleStopApp(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "POST required", http.StatusMethodNotAllowed)
+		return
+	}
+	if err := ix.StopGame(); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	io.WriteString(w, "ok")
+}
+
+func handleRestartApp(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "POST required", http.StatusMethodNotAllowed)
+		return
+	}
+	if err := ix.RestartGame(); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	io.WriteString(w, "ok")
 }
 
 // ---- bypass ----

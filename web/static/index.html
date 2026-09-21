@@ -221,7 +221,8 @@
     <button class="btn btn-stop"  id="btnStop"  onclick="doStop()" disabled>停止</button>
     <span class="sep">|</span>
     <button class="btn" style="background:#f0a500;color:#1a1a2e;" id="btnBypass" onclick="doBypass()">跳过等待</button>
-    <button class="btn" style="background:#6b7280;color:#fff;" id="btnEsc" onclick="sendKey(111)">ESC</button>
+    <button class="btn" style="background:#8b5cf6;color:#fff;" id="btnStopApp" onclick="postApi('/api/stop-app')" title="强制停止游戏进程">关游戏</button>
+    <button class="btn" style="background:#ec4899;color:#fff;" id="btnRestartApp" onclick="postApi('/api/restart-app')" title="强制停止并重新启动游戏">重启游戏</button>
     <span class="sep">|</span>
     <label style="font-size:12px;cursor:pointer;user-select:none;display:flex;align-items:center;gap:4px;">
       <input type="checkbox" id="chkBeep" checked onchange="toggleBeep(this.checked)" style="accent-color:#f0a500;">
@@ -591,6 +592,13 @@
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({ code: code })
       });
+    } catch(e) { /* ignore */ }
+  };
+
+  // ---- 通用 POST (无 body) ----
+  window.postApi = async function(path) {
+    try {
+      await fetch(path, { method: 'POST' });
     } catch(e) { /* ignore */ }
   };
 

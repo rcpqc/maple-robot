@@ -64,13 +64,13 @@ func wldc(ctx context.Context) {
 	LabelClick(ctx, "导航-日常")
 	LabelWait(ctx, "日常-进度", 5*time.Second)
 	LabelClick(ctx, "日常-简化模式5号")
-	time.Sleep(3 * time.Second)
+	SleepCtx(ctx, 3 * time.Second)
 	LabelClick(ctx, "武陵道场-挑战武陵道场")
 	LabelWaitClick(ctx, "武陵道场-入场", 5*time.Second)
 	LabelWaitClick(ctx, "武陵道场-进入", 5*time.Second)
 	log.Info(ctx, "任务入场")
 	LabelWaitClick(ctx, "副本-退出", 15*time.Second)
-	time.Sleep(7 * time.Second)
+	SleepCtx(ctx, 7 * time.Second)
 	LabelWaitClick(ctx, "武陵道场-退出", 5*time.Second)
 	LabelWaitClick(ctx, "武陵道场-离开", 10*time.Second)
 	BackWorld(ctx)
@@ -127,7 +127,7 @@ func jyfb(ctx context.Context) {
 		// 其余副本在列表顶部，swipe 到顶
 		ix.Swipe(ix.Position{X: 100, Y: 120}, ix.Position{X: 100, Y: 520}, 1500)
 	}
-	time.Sleep(time.Second)
+	SleepCtx(ctx, time.Second)
 
 	if fbName != "" {
 		LabelClick(ctx, "精英副本-"+fbName)
@@ -233,7 +233,7 @@ func gwly(ctx context.Context) {
 	if extraBonus != "" {
 		LabelWaitClick(ctx, "怪物乐园-副本结算-追加奖励", 360*time.Second)
 		LabelWaitClick(ctx, "怪物乐园-副本结算-追加奖励-确定", 5*time.Second)
-		time.Sleep(2 * time.Second)
+		SleepCtx(ctx, 2 * time.Second)
 		LabelWaitClick(ctx, "怪物乐园-副本结算-退出", 5*time.Second)
 	} else {
 		LabelWaitClick(ctx, "怪物乐园-副本结算-退出", 600*time.Second)
@@ -256,7 +256,7 @@ func gwlytg(ctx context.Context) {
 	LabelWaitClick(ctx, "日常-进度", 5*time.Second)
 	LabelWait(ctx, "日常-进度-关闭", 5*time.Second)
 	ix.Swipe(ix.Position{X: 579, Y: 481}, ix.Position{X: 579, Y: 50}, 1500)
-	time.Sleep(time.Second)
+	SleepCtx(ctx, time.Second)
 	LabelWaitClick(ctx, "日常-进度-"+pos, 5*time.Second)
 	LabelWait(ctx, "日常-进度-怪物乐园跳关-标题", 5*time.Second)
 
@@ -491,10 +491,10 @@ func smhfb(ctx context.Context) {
 		// 安哈因防御战在列表第5位, 需先向左滑动才能看到
 		if fbName == "安哈因防御战" {
 			ix.Swipe(ix.Position{X: 900, Y: 120}, ix.Position{X: 420, Y: 120}, 500)
-			time.Sleep(time.Second)
+			SleepCtx(ctx, time.Second)
 		}
 		LabelClick(ctx, "神秘河副本-"+fbName)
-		time.Sleep(time.Second)
+		SleepCtx(ctx, time.Second)
 	}
 	LabelWaitClick(ctx, "神秘河副本-快速组队", 5*time.Second)
 	LabelWaitClick(ctx, "神秘河副本-快速组队-入场确认", 5*time.Second)
@@ -523,9 +523,9 @@ func mrlz(ctx context.Context) {
 		}
 		log.Info(ctx, "每日领主挑战", "副本", fbName)
 		LabelClick(ctx, "每日领主-"+fbName)
-		time.Sleep(time.Second)
+		SleepCtx(ctx, time.Second)
 		ix.Swipe(ix.Position{X: 205, Y: 109}, ix.Position{X: 205, Y: 419}, 1500)
-		time.Sleep(2 * time.Second)
+		SleepCtx(ctx, 2 * time.Second)
 		pos, ok := ix.FindPixelInColumn(205, ix.Color{R: 82, G: 32, B: 18}, 5)
 		if ok {
 			log.Info(ctx, "查找像素", "pos", pos)
@@ -555,16 +555,16 @@ func fjzb(ctx context.Context) {
 	// 打开包裹
 	LabelWaitClick(ctx, "世界-包裹", 5*time.Second)
 	// 进入分解装备界面
-	time.Sleep(2 * time.Second)
+	SleepCtx(ctx, 2 * time.Second)
 	LabelClick(ctx, "包裹-分解")
 	// 点击分解装备
-	time.Sleep(2 * time.Second)
+	SleepCtx(ctx, 2 * time.Second)
 	LabelClick(ctx, "包裹-分解装备")
 	// 确认分解
-	time.Sleep(2 * time.Second)
+	SleepCtx(ctx, 2 * time.Second)
 	LabelClick(ctx, "包裹-分解确认-确定")
 	// 分解完成
-	time.Sleep(2 * time.Second)
+	SleepCtx(ctx, 2 * time.Second)
 	LabelClick(ctx, "包裹-分解完成-确定")
 	log.Info(ctx, "任务入场")
 	BackWorld(ctx)

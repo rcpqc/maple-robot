@@ -58,12 +58,17 @@ func Exit(ctx context.Context) {
 func BackWorld(ctx context.Context) {
 	log.Info(ctx, "返回世界")
 	for retry := 0; !LabelCheck(ctx, "世界-导航", "世界-电量"); retry++ {
-		Back(ctx)
-		if retry >= 10 {
-			log.Error(ctx, "返回世界", "retry", retry)
+		if ctx.Err() != nil {
+			log.Debug(ctx, "返回世界中止(停止)")
+			return
 		}
+		if retry >= 10 {
+			log.Error(ctx, "返回世界超时", "retry", retry)
+			return
+		}
+		Back(ctx)
 	}
-	time.Sleep(2 * time.Second)
+	SleepCtx(ctx, 2 * time.Second)
 	if !LabelCheck(ctx, "世界-导航", "世界-电量") {
 		BackWorld(ctx)
 	}
@@ -72,7 +77,7 @@ func BackWorld(ctx context.Context) {
 // 返回
 func Back(ctx context.Context) {
 	ix.Key(ix.KeyCodeEscape)
-	time.Sleep(1500 * time.Millisecond)
+	SleepCtx(ctx, 1500 * time.Millisecond)
 }
 
 func NextRole(ctx context.Context) {
@@ -81,7 +86,7 @@ func NextRole(ctx context.Context) {
 	LabelWait(ctx, "导航-关闭", 5*time.Second)
 	LabelClick(ctx, "导航-更改角色")
 	LabelWait(ctx, "更改角色-选择角色", 5*time.Second)
-	time.Sleep(3 * time.Second) // 等待面板动画完成
+	SleepCtx(ctx, 3 * time.Second) // 等待面板动画完成
 	switch {
 	case LabelCheck(ctx, "更改角色-上左"):
 		log.Info(ctx, "角色切换", "高亮", "上左", "点击", "上右")

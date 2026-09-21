@@ -391,6 +391,11 @@ func LabelWait(ctx context.Context, name string, timeout time.Duration) {
 }
 
 func LabelClick(ctx context.Context, name string) {
+	// 已停止则不再执行点击, 否则停止后仍会继续操作游戏
+	if ctx.Err() != nil {
+		log.Debug(ctx, "标签点击中止(停止)", "label", name)
+		return
+	}
 	log.Debug(ctx, "标签点击", "label", name)
 	lbl, ok := labels[name]
 	if !ok {
@@ -399,7 +404,7 @@ func LabelClick(ctx context.Context, name string) {
 	}
 	ix.Tap(lbl.Position)
 	if lbl.ClickDelay > 0 {
-		time.Sleep(lbl.ClickDelay)
+		SleepCtx(ctx, lbl.ClickDelay)
 	}
 }
 
