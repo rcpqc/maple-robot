@@ -5,6 +5,7 @@ import (
 	"context"
 	"io"
 	"log/slog"
+	"os"
 	"time"
 )
 
@@ -14,7 +15,13 @@ type Handler struct {
 }
 
 func NewHandler(w io.Writer) *Handler {
+	// 设置 MAPLE_DEBUG=1 可临时开启 Debug 日志 (会记录每次标签点击)
+	level := slog.LevelInfo
+	if os.Getenv("MAPLE_DEBUG") != "" {
+		level = slog.LevelDebug
+	}
 	opts := &slog.HandlerOptions{
+		Level: level,
 		ReplaceAttr: func(groups []string, a slog.Attr) slog.Attr {
 			if a.Key == slog.TimeKey || a.Key == slog.LevelKey || a.Key == slog.MessageKey {
 				return slog.Attr{}

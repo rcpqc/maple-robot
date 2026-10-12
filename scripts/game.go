@@ -64,13 +64,13 @@ func wldc(ctx context.Context) {
 	LabelClick(ctx, "导航-日常")
 	LabelWait(ctx, "日常-进度", 5*time.Second)
 	LabelClick(ctx, "日常-简化模式5号")
-	SleepCtx(ctx, 3 * time.Second)
+	SleepCtx(ctx, 3*time.Second)
 	LabelClick(ctx, "武陵道场-挑战武陵道场")
 	LabelWaitClick(ctx, "武陵道场-入场", 5*time.Second)
 	LabelWaitClick(ctx, "武陵道场-进入", 5*time.Second)
 	log.Info(ctx, "任务入场")
 	LabelWaitClick(ctx, "副本-退出", 15*time.Second)
-	SleepCtx(ctx, 7 * time.Second)
+	SleepCtx(ctx, 7*time.Second)
 	LabelWaitClick(ctx, "武陵道场-退出", 5*time.Second)
 	LabelWaitClick(ctx, "武陵道场-离开", 10*time.Second)
 	BackWorld(ctx)
@@ -233,7 +233,7 @@ func gwly(ctx context.Context) {
 	if extraBonus != "" {
 		LabelWaitClick(ctx, "怪物乐园-副本结算-追加奖励", 360*time.Second)
 		LabelWaitClick(ctx, "怪物乐园-副本结算-追加奖励-确定", 5*time.Second)
-		SleepCtx(ctx, 2 * time.Second)
+		SleepCtx(ctx, 2*time.Second)
 		LabelWaitClick(ctx, "怪物乐园-副本结算-退出", 5*time.Second)
 	} else {
 		LabelWaitClick(ctx, "怪物乐园-副本结算-退出", 600*time.Second)
@@ -397,11 +397,11 @@ func wtyb(ctx context.Context) {
 	// 接受委托
 	change, pos := 0, 1
 	wddl := time.Now().Add(60 * time.Second)
-	for LabelColor(ctx, fmt.Sprintf("委托-接受%d号位", maxAccept)) == ix.ColorMissionEmpty {
+	for LabelColor(ctx, fmt.Sprintf("委托-接受%d号位", maxAccept)).Equals(ix.ColorMissionEmpty) {
 		if ctx.Err() != nil || time.Now().After(wddl) {
 			break
 		}
-		if LabelColor(ctx, fmt.Sprintf("委托-发布%d号位", pos)) == ix.ColorMissionHard {
+		if LabelColor(ctx, fmt.Sprintf("委托-发布%d号位", pos)).Equals(ix.ColorMissionHard) {
 			LabelClick(ctx, fmt.Sprintf("委托-发布%d号位", pos))
 			LabelWaitClick(ctx, "委托-发布接受", 5*time.Second)
 			continue
@@ -421,11 +421,15 @@ func wtyb(ctx context.Context) {
 	// 委托雇佣
 	for accept := 1; accept <= int(maxAccept); accept++ {
 		mission := fmt.Sprintf("委托-接受%d号位", accept)
-		if LabelColor(ctx, mission) == ix.ColorMissionExist {
+		if LabelColor(ctx, mission).Equals(ix.ColorMissionExist) {
 			LabelClick(ctx, mission)
 			if LabelCheck(ctx, "委托-接受佣兵团") {
 				LabelClick(ctx, "委托-接受佣兵团")
 				// LabelWaitClick(ctx, "委托-领取奖励", 5*time.Second)
+				// 服务器活动期间会弹出"立即完成委托"确认框, 直接点击确认两次
+				// (截图缓存可能未及时更新到弹窗, 故不做 LabelCheck; 无弹窗时点到空处无影响)
+				LabelClick(ctx, "委托-立即完成-确定")
+				LabelClick(ctx, "委托-立即完成-确定")
 				LabelClick(ctx, "委托-接受1号位")
 			}
 		}
@@ -453,7 +457,7 @@ func gmwts(ctx context.Context) {
 	for _, good := range goods {
 		LabelWaitClick(ctx, "商店-收藏-"+good, 5*time.Second)
 		LabelWait(ctx, "商店-商品详情-收藏图标", 5*time.Second)
-		if LabelColor(ctx, "商店-商品详情-购买") == ix.ColorButtonOrange {
+		if LabelColor(ctx, "商店-商品详情-购买").Equals(ix.ColorButtonOrange) {
 			LabelClick(ctx, "商店-商品详情-购买")
 			LabelWaitClick(ctx, "商店-购买道具-购买", 5*time.Second)
 		} else {
@@ -525,7 +529,7 @@ func mrlz(ctx context.Context) {
 		LabelClick(ctx, "每日领主-"+fbName)
 		SleepCtx(ctx, time.Second)
 		ix.Swipe(ix.Position{X: 205, Y: 109}, ix.Position{X: 205, Y: 419}, 1500)
-		SleepCtx(ctx, 2 * time.Second)
+		SleepCtx(ctx, 2*time.Second)
 		pos, ok := ix.FindPixelInColumn(205, ix.Color{R: 82, G: 32, B: 18}, 5)
 		if ok {
 			log.Info(ctx, "查找像素", "pos", pos)
@@ -555,16 +559,16 @@ func fjzb(ctx context.Context) {
 	// 打开包裹
 	LabelWaitClick(ctx, "世界-包裹", 5*time.Second)
 	// 进入分解装备界面
-	SleepCtx(ctx, 2 * time.Second)
+	SleepCtx(ctx, 2*time.Second)
 	LabelClick(ctx, "包裹-分解")
 	// 点击分解装备
-	SleepCtx(ctx, 2 * time.Second)
+	SleepCtx(ctx, 2*time.Second)
 	LabelClick(ctx, "包裹-分解装备")
 	// 确认分解
-	SleepCtx(ctx, 2 * time.Second)
+	SleepCtx(ctx, 2*time.Second)
 	LabelClick(ctx, "包裹-分解确认-确定")
 	// 分解完成
-	SleepCtx(ctx, 2 * time.Second)
+	SleepCtx(ctx, 2*time.Second)
 	LabelClick(ctx, "包裹-分解完成-确定")
 	log.Info(ctx, "任务入场")
 	BackWorld(ctx)

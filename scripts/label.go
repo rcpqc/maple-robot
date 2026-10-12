@@ -313,11 +313,13 @@ var labels = map[string]*Label{
 	"委托-接受2号位": {ix.Position{X: 862, Y: 234}, ix.ColorMissionExist, 2 * time.Second},
 	"委托-接受3号位": {ix.Position{X: 862, Y: 313}, ix.ColorMissionExist, 2 * time.Second},
 
-	"委托-接受佣兵团": {ix.Position{X: 800, Y: 465}, ix.Color{R: 248, G: 197, B: 35}, 4 * time.Second},
+	"委托-接受佣兵团": {ix.Position{X: 800, Y: 465}, ix.Color{R: 248, G: 197, B: 35}, time.Second},
 	"委托-领取奖励":  {ix.Position{X: 428, Y: 482}, ix.ColorButtonOrange, 3 * time.Second},
 	"委托-切换":    {ix.Position{X: 315, Y: 499}, ix.Color{R: 248, G: 197, B: 35}, 2 * time.Second},
 	"委托-福利":    {ix.Position{X: 881, Y: 85}, ix.Color{R: 56, G: 220, B: 219}, 2 * time.Second},
 	"委托-福利-购买": {ix.Position{X: 536, Y: 424}, ix.ColorButtonOrange, 2 * time.Second},
+	// 服务器活动期间: 接受佣兵团后弹出的"立即完成委托"确认框
+	"委托-立即完成-确定": {ix.Position{X: 646, Y: 402}, ix.ColorButtonOrange, time.Second},
 	// 商店
 	"商店-收藏-1号商品":   {ix.Position{X: 155, Y: 250}, ix.ColorButtonYellow, 2 * time.Second},
 	"商店-收藏-2号商品":   {ix.Position{X: 288, Y: 250}, ix.ColorButtonYellow, 2 * time.Second},
