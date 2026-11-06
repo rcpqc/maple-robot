@@ -54,7 +54,7 @@ roles:
   - class: 超能力者
   - class: 御剑骑士
   - class: 影魂异人
-    script: 205
+    script: yin
 
 scripts:
   # ====== 200 组 (默认) ======
@@ -87,7 +87,7 @@ scripts:
           最大接受: 3
       - name: 材料副本
       - name: 每日领主
-        condition: weekday==1 || weekday==3 || weekday==5
+        condition: weekday==1 || weekday==4
         options:
           副本名: 扎昆
       - name: 分解装备
@@ -134,7 +134,7 @@ scripts:
           最大接受: 3
       - name: 材料副本
       - name: 每日领主
-        condition: weekday==1 || weekday==3 || weekday==5
+        condition: weekday==1 || weekday==4
         options:
           副本名: 扎昆
       - name: 分解装备
@@ -182,7 +182,7 @@ scripts:
       - name: 金钩海兵王
       - name: 材料副本
       - name: 每日领主
-        condition: weekday==1 || weekday==3 || weekday==5
+        condition: weekday==1 || weekday==4
         options:
           副本名: 扎昆
       - name: 分解装备
@@ -225,11 +225,57 @@ scripts:
       - name: 金钩海兵王
       - name: 材料副本
       - name: 每日领主
-        condition: weekday==1 || weekday==3 || weekday==5
+        condition: weekday==1 || weekday==4
         options:
           副本名: 扎昆
       - name: 分解装备
         condition: weekday==2 || weekday==5
+      - name: 领取日常奖励
+      - name: 领取公会奖励
+
+  # ====== yin 组 (影魂异人专用) ======
+  yin:
+    tasks:
+      - name: 送人气
+      - name: 公会签到
+      - name: 领取个人奖励
+      - name: 神秘河日常
+      - name: 神秘河副本
+        condition: weekday==((index/100-1)%5)+1
+      - name: 怪物乐园
+        options:
+          经验增益: OK
+      - name: 宝石副本
+      - name: 宝石副本
+        alias: 特殊宝石副本
+        options:
+          模式: 特殊
+          难度: 普通
+      - name: 武陵道场
+        condition: weekday>=1 && weekday<=4
+      - name: 精英副本
+        options:
+          副本名: 阿勒玛
+      - name: 奈特的金字塔
+      # - name: 购买委托书
+        # condition: weekday==1
+        # options:
+          # 商品列表: 1号商品,2号商品
+      - name: 委托佣兵
+        options:
+          最大切换: 2
+          最大接受: 3
+      - name: 材料副本
+      - name: 每日领主
+        condition: weekday==1 || weekday==4
+        options:
+          副本名: 扎昆
+      - name: 分解装备
+        condition: weekday==2 || weekday==5
+      # - name: 分享图片
+        # condition: weekday==0
+      # - name: 梦之操纵者
+        # condition: weekday==0
       - name: 领取日常奖励
       - name: 领取公会奖励
 
