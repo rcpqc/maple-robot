@@ -126,9 +126,8 @@ var labels = map[string]*Label{
 	// 任务
 	"任务-设定":      {ix.Position{X: 167, Y: 514}, ix.ColorButtonGray, 2 * time.Second},
 	"任务-所有任务":    {ix.Position{X: 57, Y: 97}, ix.Color{}, 2 * time.Second},
-	"任务-剧情任务":    {ix.Position{X: 57, Y: 169}, ix.Color{}, 2 * time.Second},
-	"任务-玩法任务":    {ix.Position{X: 57, Y: 232}, ix.Color{}, 2 * time.Second},
-	"任务-每日任务":    {ix.Position{X: 57, Y: 289}, ix.Color{}, 2 * time.Second},
+	"任务-玩法任务":    {ix.Position{X: 57, Y: 169}, ix.Color{}, 2 * time.Second},
+	"任务-每日任务":    {ix.Position{X: 57, Y: 232}, ix.Color{}, 2 * time.Second},
 	"任务-放弃":      {ix.Position{X: 675, Y: 500}, ix.ColorButtonBlue, 2 * time.Second},
 	"任务-进行":      {ix.Position{X: 815, Y: 500}, ix.ColorButtonOrange, 2 * time.Second},
 	"任务-进行-立即完成": {ix.Position{X: 280, Y: 415}, ix.ColorButtonOrange, 2 * time.Second},
