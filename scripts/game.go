@@ -46,6 +46,11 @@ func tkdmy(ctx context.Context) {
 	LabelWait(ctx, "导航-关闭", 5*time.Second)
 	LabelClick(ctx, "导航-贸易")
 	LabelWaitClick(ctx, "天空岛贸易-前往获取战利品", 5*time.Second)
+	if LabelColor(ctx, "天空岛贸易-入场").Equals(ix.ColorButtonDisable) {
+		log.Info(ctx, "任务放弃", "label", "天空岛贸易-入场", "reason", "入场按钮不可用")
+		BackWorld(ctx)
+		return
+	}
 	LabelWaitClick(ctx, "天空岛贸易-入场", 5*time.Second)
 	log.Info(ctx, "任务入场")
 	LabelWait(ctx, "太初森林-今日", 5*time.Second)
@@ -66,6 +71,11 @@ func wldc(ctx context.Context) {
 	LabelClick(ctx, "日常-简化模式5号")
 	SleepCtx(ctx, 3*time.Second)
 	LabelClick(ctx, "武陵道场-挑战武陵道场")
+	if LabelColor(ctx, "武陵道场-入场").Equals(ix.ColorButtonDisable) {
+		log.Info(ctx, "任务放弃", "label", "武陵道场-入场", "reason", "入场按钮不可用")
+		BackWorld(ctx)
+		return
+	}
 	LabelWaitClick(ctx, "武陵道场-入场", 5*time.Second)
 	LabelWaitClick(ctx, "武陵道场-进入", 5*time.Second)
 	log.Info(ctx, "任务入场")
@@ -94,6 +104,11 @@ func zcfb(ctx context.Context) {
 	if time.Now().Weekday() == time.Saturday || time.Now().Weekday() == time.Sunday {
 		LabelClick(ctx, "宝石副本-星期五")
 	}
+	if LabelColor(ctx, "宝石副本-入场").Equals(ix.ColorButtonDisable) {
+		log.Info(ctx, "任务放弃", "label", "宝石副本-入场", "reason", "入场按钮不可用")
+		BackWorld(ctx)
+		return
+	}
 	LabelWaitClick(ctx, "宝石副本-入场", 5*time.Second)
 	LabelWaitClick(ctx, "宝石副本-入场-确定", 5*time.Second)
 	LabelWait(ctx, "副本-退出", 15*time.Second)
@@ -110,6 +125,11 @@ func jyfb(ctx context.Context) {
 	LabelClick(ctx, "导航-日常")
 	LabelWait(ctx, "日常-进度", 5*time.Second)
 	LabelClick(ctx, "日常-简化模式2号")
+	if LabelColor(ctx, "精英副本-快速入场").Equals(ix.ColorButtonDisable) {
+		log.Info(ctx, "任务放弃", "label", "精英副本-快速入场", "reason", "入场按钮不可用")
+		BackWorld(ctx)
+		return
+	}
 	LabelWait(ctx, "精英副本-快速入场", 5*time.Second)
 
 	mode := config.GetTaskOptions(ctx, "模式")
@@ -135,12 +155,22 @@ func jyfb(ctx context.Context) {
 
 	if mode == "试炼" {
 		// 试炼模式：直接入场（无确认弹窗），只能单人
+		if LabelColor(ctx, "精英副本-试炼-入场").Equals(ix.ColorButtonDisable) {
+			log.Info(ctx, "任务放弃", "label", "精英副本-试炼-入场", "reason", "入场按钮不可用")
+			BackWorld(ctx)
+			return
+		}
 		LabelWaitClick(ctx, "精英副本-试炼-入场", 5*time.Second)
 		log.Info(ctx, "任务入场")
 		// 等待结算页出现后点"离开"
 		LabelWaitClick(ctx, "精英副本-试炼-结算-离开", 6*time.Minute)
 	} else {
 		// 普通模式：快速组队 + 入场确认
+		if LabelColor(ctx, "精英副本-快速入场").Equals(ix.ColorButtonDisable) {
+			log.Info(ctx, "任务放弃", "label", "精英副本-快速入场", "reason", "入场按钮不可用")
+			BackWorld(ctx)
+			return
+		}
 		LabelWaitClick(ctx, "精英副本-快速入场", 5*time.Second)
 		LabelWaitClick(ctx, "精英副本-入场-确定", 5*time.Second)
 		LabelWait(ctx, "副本-退出", 60*time.Second)
@@ -159,6 +189,11 @@ func clfb(ctx context.Context) {
 	LabelClick(ctx, "导航-日常")
 	LabelWait(ctx, "日常-进度", 5*time.Second)
 	LabelClick(ctx, "日常-简化模式1号")
+	if LabelColor(ctx, "材料副本-入场").Equals(ix.ColorButtonDisable) {
+		log.Info(ctx, "任务放弃", "label", "材料副本-入场", "reason", "入场按钮不可用")
+		BackWorld(ctx)
+		return
+	}
 	LabelWait(ctx, "材料副本-入场", 5*time.Second)
 
 	if fbName := config.GetTaskOptions(ctx, "副本名"); fbName != "" {
@@ -185,6 +220,11 @@ func ntdjzt(ctx context.Context) {
 	LabelClick(ctx, "导航-日常")
 	LabelWait(ctx, "日常-进度", 5*time.Second)
 	LabelClick(ctx, "日常-简化模式4号")
+	if LabelColor(ctx, "奈特的金字塔-快速组队").Equals(ix.ColorButtonDisable) {
+		log.Info(ctx, "任务放弃", "label", "奈特的金字塔-快速组队", "reason", "入场按钮不可用")
+		BackWorld(ctx)
+		return
+	}
 	LabelWaitClick(ctx, "奈特的金字塔-快速组队", 5*time.Second)
 	LabelWaitClick(ctx, "奈特的金字塔-快速组队-入场确定", 5*time.Second)
 	LabelWait(ctx, "副本-退出", 60*time.Second)
@@ -202,6 +242,11 @@ func jghbw(ctx context.Context) {
 	LabelClick(ctx, "导航-日常")
 	LabelWait(ctx, "日常-进度", 5*time.Second)
 	LabelClick(ctx, "日常-简化模式6号")
+	if LabelColor(ctx, "金钩海兵王-快速组队").Equals(ix.ColorButtonDisable) {
+		log.Info(ctx, "任务放弃", "label", "金钩海兵王-快速组队", "reason", "入场按钮不可用")
+		BackWorld(ctx)
+		return
+	}
 	LabelWaitClick(ctx, "金钩海兵王-快速组队", 5*time.Second)
 	LabelWaitClick(ctx, "金钩海兵王-快速组队-入场确认", 5*time.Second)
 	LabelWait(ctx, "副本-退出", 60*time.Second)
@@ -220,6 +265,11 @@ func gwly(ctx context.Context) {
 	LabelWait(ctx, "日常-进度", 5*time.Second)
 	LabelClick(ctx, "日常-简化模式7号")
 	buff := config.GetTaskOptions(ctx, "经验增益")
+	if LabelColor(ctx, "怪物乐园-入场").Equals(ix.ColorButtonDisable) {
+		log.Info(ctx, "任务放弃", "label", "怪物乐园-入场", "reason", "入场按钮不可用")
+		BackWorld(ctx)
+		return
+	}
 	LabelWaitClick(ctx, "怪物乐园-入场", 5*time.Second)
 	LabelWaitClick(ctx, "怪物乐园-入场-票券确认", 5*time.Second)
 	if buff != "" && LabelCheck(ctx, "怪物乐园-入场-经验增益") {
@@ -262,6 +312,11 @@ func gwlytg(ctx context.Context) {
 
 	if LabelCheck(ctx, "日常-进度-怪物乐园跳关-跳过战斗(券)") {
 		LabelClick(ctx, "日常-进度-怪物乐园跳关-跳过战斗(券)")
+		if LabelColor(ctx, "日常-进度-怪物乐园跳关-入场确认").Equals(ix.ColorButtonDisable) {
+			log.Info(ctx, "任务放弃", "label", "日常-进度-怪物乐园跳关-入场确认", "reason", "入场按钮不可用")
+			BackWorld(ctx)
+			return
+		}
 		LabelWaitClick(ctx, "日常-进度-怪物乐园跳关-入场确认", 5*time.Second)
 		log.Info(ctx, "任务入场")
 		LabelWaitClick(ctx, "日常-进度-怪物乐园跳关-结算确认", 5*time.Second)
@@ -270,6 +325,11 @@ func gwlytg(ctx context.Context) {
 			LabelClick(ctx, "日常-进度-怪物乐园跳关-"+stage)
 		}
 		LabelClick(ctx, "日常-进度-怪物乐园跳关-跳过战斗")
+		if LabelColor(ctx, "日常-进度-怪物乐园跳关-入场确认").Equals(ix.ColorButtonDisable) {
+			log.Info(ctx, "任务放弃", "label", "日常-进度-怪物乐园跳关-入场确认", "reason", "入场按钮不可用")
+			BackWorld(ctx)
+			return
+		}
 		LabelWaitClick(ctx, "日常-进度-怪物乐园跳关-入场确认", 5*time.Second)
 		log.Info(ctx, "任务入场")
 		LabelWaitClick(ctx, "日常-进度-怪物乐园跳关-结算确认", 5*time.Second)
@@ -500,6 +560,11 @@ func smhfb(ctx context.Context) {
 		LabelClick(ctx, "神秘河副本-"+fbName)
 		SleepCtx(ctx, time.Second)
 	}
+	if LabelColor(ctx, "神秘河副本-快速组队").Equals(ix.ColorButtonDisable) {
+		log.Info(ctx, "任务放弃", "label", "神秘河副本-快速组队", "reason", "入场按钮不可用")
+		BackWorld(ctx)
+		return
+	}
 	LabelWaitClick(ctx, "神秘河副本-快速组队", 5*time.Second)
 	LabelWaitClick(ctx, "神秘河副本-快速组队-入场确认", 5*time.Second)
 	LabelWait(ctx, "副本-退出", 120*time.Second)
@@ -537,6 +602,11 @@ func mrlz(ctx context.Context) {
 		} else {
 			log.Info(ctx, "查找像素", "未找到")
 		}
+		if LabelColor(ctx, "每日领主-入场").Equals(ix.ColorButtonDisable) {
+			log.Info(ctx, "任务放弃", "label", "每日领主-入场", "reason", "入场按钮不可用")
+			BackWorld(ctx)
+			return
+		}
 		LabelWaitClick(ctx, "每日领主-入场", time.Second)
 		if LabelCheck(ctx, "每日领主-跳过确定") {
 			LabelClick(ctx, "每日领主-跳过确定-确定")
@@ -548,6 +618,11 @@ func mrlz(ctx context.Context) {
 	}
 
 	LabelClick(ctx, "每日领主-批量快速通关")
+	if LabelColor(ctx, "每日领主-批量快速通关-快速通关").Equals(ix.ColorButtonDisable) {
+		log.Info(ctx, "任务放弃", "label", "每日领主-批量快速通关-快速通关", "reason", "入场按钮不可用")
+		BackWorld(ctx)
+		return
+	}
 	LabelWaitClick(ctx, "每日领主-批量快速通关-快速通关", 5*time.Second)
 	log.Info(ctx, "任务入场")
 	BackWorld(ctx)
@@ -584,6 +659,11 @@ func mzczy(ctx context.Context) {
 	// 第10号位置
 	LabelClick(ctx, "日常-简化模式10号")
 	// 入场
+	if LabelColor(ctx, "梦之操纵者-入场").Equals(ix.ColorButtonDisable) {
+		log.Info(ctx, "任务放弃", "label", "梦之操纵者-入场", "reason", "入场按钮不可用")
+		BackWorld(ctx)
+		return
+	}
 	LabelWaitClick(ctx, "梦之操纵者-入场", 5*time.Second)
 	log.Info(ctx, "任务入场")
 	// 入场后立即退出
