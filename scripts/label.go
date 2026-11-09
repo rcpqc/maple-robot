@@ -168,6 +168,8 @@ var labels = map[string]*Label{
 	"包裹-分解":      {ix.Position{X: 855, Y: 519}, ix.ColorButtonBlue, 2 * time.Second},
 	"包裹-分解装备":    {ix.Position{X: 855, Y: 519}, ix.ColorButtonOrange, 2 * time.Second},
 	"包裹-分解确认-确定": {ix.Position{X: 540, Y: 488}, ix.ColorButtonOrange, 2 * time.Second},
+	// 勾选"分解神器内装备"后多出的"分解注意"框, 确定按钮比常规确认框高 88px
+	"包裹-分解注意-确定": {ix.Position{X: 540, Y: 400}, ix.ColorButtonOrange, 2 * time.Second},
 	"包裹-分解完成-确定": {ix.Position{X: 540, Y: 488}, ix.ColorButtonOrange, 2 * time.Second},
 
 	// 材料副本
@@ -266,11 +268,11 @@ var labels = map[string]*Label{
 	"神秘河副本-快速组队-入场确认": {ix.Position{X: 550, Y: 400}, ix.ColorButtonOrange, time.Second},
 	"神秘河副本-副本结算-退出":   {ix.Position{X: 250, Y: 500}, ix.ColorButtonBlue, 5 * time.Second},
 	// 神秘河副本列表 (安哈因防御战需先向右滑动才能看到)
-	"神秘河副本-艾尔达光谱":  {ix.Position{X: 130, Y: 120}, ix.Color{}, time.Second},
-	"神秘河副本-饥饿的穆托":  {ix.Position{X: 370, Y: 120}, ix.Color{}, time.Second},
-	"神秘河副本-午夜追踪者":  {ix.Position{X: 610, Y: 120}, ix.Color{}, time.Second},
-	"神秘河副本-灵魂拯救者":  {ix.Position{X: 850, Y: 120}, ix.Color{}, time.Second},
-	"神秘河副本-安哈因防御战": {ix.Position{X: 610, Y: 120}, ix.Color{}, time.Second},
+	"神秘河副本-艾尔达光谱": {ix.Position{X: 130, Y: 120}, ix.Color{}, time.Second},
+	"神秘河副本-饥饿的穆托": {ix.Position{X: 370, Y: 120}, ix.Color{}, time.Second},
+	"神秘河副本-午夜追踪者": {ix.Position{X: 510, Y: 120}, ix.Color{}, time.Second},
+	// "神秘河副本-灵魂拯救者":  {ix.Position{X: 850, Y: 120}, ix.Color{}, time.Second},
+	// "神秘河副本-安哈因防御战": {ix.Position{X: 610, Y: 120}, ix.Color{}, time.Second},
 
 	// 梦之操纵者
 	"梦之操纵者-入场": {ix.Position{X: 830, Y: 499}, ix.ColorButtonOrange, time.Second},
@@ -349,8 +351,8 @@ var labels = map[string]*Label{
 	"每日领主-希纳斯":         {ix.Position{X: 82, Y: 333}, ix.Color{}, time.Second},
 	"每日领主-蝙蝠怪":         {ix.Position{X: 82, Y: 397}, ix.Color{}, time.Second},
 	"每日领主-班雷昂":         {ix.Position{X: 82, Y: 461}, ix.Color{}, time.Second},
-	"每日领主-跳过确定":         {ix.Position{X: 405, Y: 129}, ix.ColorTitleGray, time.Second},
-	"每日领主-跳过确定-确定":      {ix.Position{X: 535, Y: 400}, ix.ColorButtonOrange, time.Second},
+	"每日领主-跳过确定":        {ix.Position{X: 405, Y: 129}, ix.ColorTitleGray, time.Second},
+	"每日领主-跳过确定-确定":     {ix.Position{X: 535, Y: 400}, ix.ColorButtonOrange, time.Second},
 }
 
 func LabelCheck(ctx context.Context, names ...string) bool {

@@ -642,8 +642,15 @@ func fjzb(ctx context.Context) {
 	// 确认分解
 	SleepCtx(ctx, 2*time.Second)
 	LabelClick(ctx, "包裹-分解确认-确定")
-	// 分解完成
+	// 勾选"分解神器内装备"后会多弹一个"分解注意"框(确定按钮在 540,400),
+	// 不点掉它分解不会执行, 后续点击只会落在遮罩上
 	SleepCtx(ctx, 2*time.Second)
+	if LabelCheck(ctx, "包裹-分解注意-确定") {
+		log.Info(ctx, "分解注意提示", "reason", "包含神器以上或已成长装备")
+		LabelClick(ctx, "包裹-分解注意-确定")
+		SleepCtx(ctx, 2*time.Second)
+	}
+	// 分解完成
 	LabelClick(ctx, "包裹-分解完成-确定")
 	log.Info(ctx, "任务入场")
 	BackWorld(ctx)
