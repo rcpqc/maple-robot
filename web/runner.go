@@ -21,6 +21,7 @@ import (
 type Runner struct {
 	mu     sync.Mutex
 	cancel context.CancelFunc
+	ctx    context.Context
 
 	currentRole string
 	currentTask string
@@ -79,6 +80,7 @@ func (r *Runner) Start() error {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	r.cancel = cancel
+	r.ctx = ctx
 	r.running = true
 	r.startTime = time.Now()
 	r.currentRole = ""
@@ -243,6 +245,8 @@ func (r *Runner) run(ctx context.Context) {
 			if config.IsTaskDisabled(role.Script, task.Key()) {
 				continue
 			}
+			// 每个任务开始清除"恢复后中止"标志
+			scripts.SetAbortTask(false)
 			task.Execute(ctx)
 		}
 
@@ -268,5 +272,17 @@ func (r *Runner) finish() {
 	r.mu.Lock()
 	r.running = false
 	r.cancel = nil
+	r.ctx = nil
 	r.mu.Unlock()
+}
+
+// RecoverNow 手动触发卡死恢复 (Web 面板按钮)。
+func (r *Runner) RecoverNow() bool {
+	r.mu.Lock()
+	ctx := r.ctx
+	r.mu.Unlock()
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	return scripts.Recover(ctx)
 }

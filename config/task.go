@@ -109,6 +109,6 @@ func (o *Task) Execute(ctx context.Context) {
 		handler(WithTaskOptions(ctx, o.Options))
 		log.Info(ctx, "任务完成")
 	} else {
-		log.Error(ctx, "任务缺失")
+		log.Error(ctx, "任务放弃")
 	}
 }

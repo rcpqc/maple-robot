@@ -76,10 +76,14 @@ func main() {
 			task := config.GetRecordAttr(r, "task")
 			role := mroles[id]
 			role.Tasks[task] = &Task{Name: task, Interval: Interval{StartTime: r.Time}}
-		case "任务完成":
+		case "任务完成", "任务放弃", "任务缺失":
+			// "任务缺失" 是旧文案, 保留兼容历史日志。
+			// 任务被放弃时可能没有对应的"任务开始", 因此不能假设条目一定存在。
 			task := config.GetRecordAttr(r, "task")
 			role := mroles[id]
-			role.Tasks[task].Interval.EndTime = r.Time
+			if t, ok := role.Tasks[task]; ok {
+				t.Interval.EndTime = r.Time
+			}
 			role.Intervals[len(role.Intervals)-1].EndTime = r.Time
 		case "角色日常结束":
 			role := mroles[id]
