@@ -85,7 +85,7 @@ func main() {
 				t.Interval.EndTime = r.Time
 			}
 			role.Intervals[len(role.Intervals)-1].EndTime = r.Time
-		case "角色日常结束":
+		case "角色日常结束", "角色日常放弃":
 			role := mroles[id]
 			role.Intervals[len(role.Intervals)-1].EndTime = r.Time
 		case "角色属性":

@@ -42,6 +42,9 @@ var labels = map[string]*Label{
 	// 启动 / 登录 (卡死恢复流程使用, 坐标与颜色取自实际重启截图)
 	"启动-适龄提示": {ix.Position{X: 880, Y: 410}, ix.Color{R: 255, G: 181, B: 64}, 0},
 	"登录-退出":   {ix.Position{X: 890, Y: 35}, ix.Color{R: 112, G: 112, B: 112}, 0},
+	// 重启后可能弹出条款同意框, 或登录态丢失停在微信/QQ 授权页
+	"登录-同意条款": {ix.Position{X: 560, Y: 417}, ix.ColorButtonOrange, time.Second},
+	"登录-需要授权": {ix.Position{X: 415, Y: 423}, ix.Color{R: 1, G: 201, B: 115}, 0},
 	// 只用于点击, Color{} 不参与 LabelCheck
 	"登录-点击开始": {ix.Position{X: 480, Y: 330}, ix.Color{}, 2 * time.Second},
 
@@ -372,15 +375,10 @@ func LabelWait(ctx context.Context, name string, timeout time.Duration) {
 		log.Error(ctx, "标签等待", "label", name, "err", "missing")
 		return
 	}
-	if AbortTask() {
-		log.Debug(ctx, "标签等待跳过(恢复后中止任务)", "label", name)
-		return
-	}
 	st := time.Now()
 	ddl := st.Add(timeout)
 	// 卡死判定: 超时后统一再等 60s (所有等待一律 timeout + 60s)
 	recoverAt := ddl.Add(recoverGraceMin)
-	recoverTried := false
 	for {
 		select {
 		case <-ctx.Done():
@@ -397,13 +395,9 @@ func LabelWait(ctx context.Context, name string, timeout time.Duration) {
 			log.Info(ctx, "标签等待", "label", name, "timeout", timeout, "position", lbl.Position, "color", cur, "target", lbl.Color)
 			ix.Beep()
 		}
-		if !recoverTried && time.Now().After(recoverAt) {
-			recoverTried = true
-			log.Warn(ctx, "标签等待卡死, 触发恢复", "label", name, "waited", time.Since(st))
-			Recover(ctx)
-			if AbortTask() {
-				return
-			}
+		if time.Now().After(recoverAt) {
+			log.Warn(ctx, "标签等待卡死", "label", name, "waited", time.Since(st))
+			panic(name)
 		}
 		if ix.WaitOrPass(ctx, time.Second) {
 			log.Debug(ctx, "标签等待中止", "label", name, "timeout", timeout, "cost", time.Since(st))
@@ -416,10 +410,6 @@ func LabelClick(ctx context.Context, name string) {
 	// 已停止则不再执行点击, 否则停止后仍会继续操作游戏
 	if ctx.Err() != nil {
 		log.Debug(ctx, "标签点击中止(停止)", "label", name)
-		return
-	}
-	if AbortTask() {
-		log.Debug(ctx, "标签点击跳过(恢复后中止任务)", "label", name)
 		return
 	}
 	log.Debug(ctx, "标签点击", "label", name)

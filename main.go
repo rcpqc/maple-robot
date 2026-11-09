@@ -9,6 +9,7 @@ import (
 	"maple-robot/config"
 	"maple-robot/ix"
 	"maple-robot/log"
+	"maple-robot/scripts"
 	"maple-robot/web"
 
 	"github.com/rcpqc/adele/client"
@@ -32,6 +33,19 @@ func main() {
 
 	// 创建 Runner (点击"开始"时按当天加载角色与日志, 支持跨天启动)
 	runner := web.NewRunner(logHub)
+
+	// 设备层恢复回调: App 关闭记日志, App 启动后走业务启动流程。
+	// 启动流程检测到授权页/超时等异常时暂时直接停止挂机。
+	ix.OnAppEvent(ix.AppStopped, func(ctx context.Context) {
+		log.Warn(ctx, "卡死恢复: 重启游戏")
+	})
+	ix.OnAppEvent(ix.AppStarted, func(ctx context.Context) {
+		if !scripts.BootToWorld(ctx) && ctx.Err() == nil {
+			// TODO: 接入通知渠道(微信/邮件/Webhook, 方式待定), 把授权页/异常告知用户
+			log.Warn(ctx, "挂机停止", "reason", "恢复流程异常需人工处理")
+			runner.Stop()
+		}
+	})
 
 	// 服务地址
 	addr := cfg.Web.Addr

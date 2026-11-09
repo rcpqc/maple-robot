@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"maple-robot/config"
+	"maple-robot/ix"
 	"maple-robot/log"
 	"maple-robot/scripts"
 
@@ -20,8 +21,7 @@ import (
 // Runner controls the robot execution loop.
 type Runner struct {
 	mu     sync.Mutex
-	cancel context.CancelFunc
-	ctx    context.Context
+	cancel context.CancelFunc // 停止整个挂机 (Web「停止」)
 
 	currentRole string
 	currentTask string
@@ -80,7 +80,6 @@ func (r *Runner) Start() error {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	r.cancel = cancel
-	r.ctx = ctx
 	r.running = true
 	r.startTime = time.Now()
 	r.currentRole = ""
@@ -163,6 +162,9 @@ func (r *Runner) run(ctx context.Context) {
 	first := true
 
 	for i, role := range roles {
+		// 每个角色最多允许两次卡死恢复, 第二次恢复后放弃该角色
+		recoverCount := 0
+		roleAbandoned := false
 		select {
 		case <-ctx.Done():
 			r.finish()
@@ -245,9 +247,37 @@ func (r *Runner) run(ctx context.Context) {
 			if config.IsTaskDisabled(role.Script, task.Key()) {
 				continue
 			}
-			// 每个任务开始清除"恢复后中止"标志
-			scripts.SetAbortTask(false)
-			task.Execute(ctx)
+			// 每个任务包一层: 标签等待卡死会 panic(标签名字符串),
+			// 在这里统一恢复设备并结束当前任务, runner 继续下一个任务。
+			func() {
+				defer func() {
+					if v := recover(); v != nil {
+						label, ok := v.(string)
+						if !ok {
+							panic(v) // 真正的 bug, 保留原始 panic
+						}
+						log.Warn(ctx, "任务卡死, 执行恢复", "task", task.Key(), "label", label)
+						log.Info(ctx, "任务放弃", "task", task.Key(), "reason", "卡死恢复")
+						recoverCount++
+						recovered := ix.Recover(ctx)
+						if recoverCount >= 2 {
+							log.Info(ctx, "角色日常放弃", "recover", recoverCount, "recovered", recovered)
+							roleAbandoned = true
+						}
+					}
+				}()
+				task.Execute(ctx)
+			}()
+			if roleAbandoned {
+				break
+			}
+		}
+
+		if roleAbandoned {
+			r.mu.Lock()
+			r.currentTask = ""
+			r.mu.Unlock()
+			continue
 		}
 
 		r.mu.Lock()
@@ -272,17 +302,5 @@ func (r *Runner) finish() {
 	r.mu.Lock()
 	r.running = false
 	r.cancel = nil
-	r.ctx = nil
 	r.mu.Unlock()
-}
-
-// RecoverNow 手动触发卡死恢复 (Web 面板按钮)。
-func (r *Runner) RecoverNow() bool {
-	r.mu.Lock()
-	ctx := r.ctx
-	r.mu.Unlock()
-	if ctx == nil {
-		ctx = context.Background()
-	}
-	return scripts.Recover(ctx)
 }

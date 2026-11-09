@@ -88,9 +88,6 @@ func Start(addr string, logHub *LogHub, runner *Runner, auth *config.AuthConfig)
 	mux.HandleFunc("/api/key", handleKey)
 	mux.HandleFunc("/api/stop-app", handleStopApp)
 	mux.HandleFunc("/api/restart-app", handleRestartApp)
-	mux.HandleFunc("/api/recover", func(w http.ResponseWriter, r *http.Request) {
-		handleRecover(w, r, runner)
-	})
 	mux.HandleFunc("/api/info", handleInfo)
 	mux.HandleFunc("/api/start", func(w http.ResponseWriter, r *http.Request) {
 		handleStart(w, r, runner)
@@ -276,17 +273,6 @@ func handleRestartApp(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	io.WriteString(w, "ok")
-}
-
-// handleRecover 重启游戏并回到主界面, 异步执行避免阻塞面板。
-func handleRecover(w http.ResponseWriter, r *http.Request, runner *Runner) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "POST required", http.StatusMethodNotAllowed)
-		return
-	}
-	go runner.RecoverNow()
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]string{"status": "started"})
 }
 
 // ---- bypass ----

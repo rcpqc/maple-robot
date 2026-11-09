@@ -66,9 +66,10 @@ func ParseRecord(line string) (*slog.Record, error) {
 	r.Message = fields[3]
 	// 解析属性
 	for i := 4; i < len(fields); i++ {
-		kv := strings.Split(fields[i], "=")
+		kv := strings.SplitN(fields[i], "=", 2)
 		if len(kv) != 2 {
-			return nil, fmt.Errorf("kv.parse(%s) fail", fields[4])
+			// 日志消息本身含空格时, 会夹带非属性片段, 忽略即可
+			continue
 		}
 		r.AddAttrs(slog.String(kv[0], kv[1]))
 	}
