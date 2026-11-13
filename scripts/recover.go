@@ -39,6 +39,8 @@ func BootToWorld(ctx context.Context) bool {
 			// 微信/QQ 授权页: 自动化无法完成, 记录异常交给人工, 避免空转 3 分钟
 			log.Error(ctx, "启动流程异常", "reason", "游戏未登录需要人工授权", "label", "登录-需要授权")
 			return false
+		case closeEntryOverlays(ctx):
+			// 日程卡/宠物促销卡/自动战斗结算弹窗: 关掉后下一轮再检查世界界面
 		case LabelCheck(ctx, "登录-同意条款"):
 			log.Info(ctx, "启动流程: 个人信息条款, 点击同意")
 			LabelClick(ctx, "登录-同意条款")

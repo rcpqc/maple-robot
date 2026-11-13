@@ -36,8 +36,66 @@ func Enter(ctx context.Context, index int) {
 
 }
 
+// entryCard 是每日首次登录/切换角色时可能弹出的卡片(日程管理/宠物促销)。
+// 两张卡共用"今天不再显示"控件, 只是弹窗宽度不同导致勾框位置不一样。
+type entryCard struct {
+	name  string
+	check ix.Position // 勾框内稳定采样点
+	tap   ix.Position // 勾框中心
+}
+
+var entryCards = []entryCard{
+	{"日程卡", ix.Position{X: 38, Y: 515}, ix.Position{X: 45, Y: 510}},
+	{"宠物促销卡", ix.Position{X: 95, Y: 500}, ix.Position{X: 103, Y: 506}},
+}
+
+var cardUnchecked = ix.Color{R: 195, G: 198, B: 202}
+
+// closeEntryOverlays 清掉进入角色时的遮挡: 每日卡片与自动战斗结算弹窗。
+// 它们会盖住或压暗世界-电量, 不先关掉后面的绝对色判据必然超时。
+// 返回是否识别并处理了一个遮挡。
+func closeEntryOverlays(ctx context.Context) bool {
+	for _, card := range entryCards {
+		c := ix.GetPixel(card.check)
+		switch {
+		case c.Equals(ix.ColorButtonOrange):
+			log.Info(ctx, "关闭每日卡片", "card", card.name, "state", "已勾选")
+			Back(ctx) // ESC 与点叉等效, 两种卡片都实测有效
+			return true
+		case c.Equals(cardUnchecked):
+			log.Info(ctx, "关闭每日卡片", "card", card.name, "state", "勾选今日不再显示")
+			ix.Tap(card.tap)
+			SleepCtx(ctx, 500*time.Millisecond)
+			Back(ctx)
+			return true
+		}
+	}
+	if LabelCheck(ctx, "启动-自动战斗结果", "启动-自动战斗结果-确定") {
+		log.Info(ctx, "关闭自动战斗结果弹窗")
+		LabelClick(ctx, "启动-自动战斗结果-确定")
+		return true
+	}
+	return false
+}
+
 func WaitEnter(ctx context.Context) {
-	// 等待进入
+	// 每天首次登录/切换角色会依次弹出日程卡、宠物促销卡, 还可能叠加自动战斗结算弹窗。
+	// 卡片可能在加载画面之后才出现(实测切角色后约 20s), 所以边等世界界面边清障。
+	ddl := time.Now().Add(30 * time.Second)
+	for time.Now().Before(ddl) && ctx.Err() == nil {
+		if LabelCheck(ctx, "世界-电量") {
+			// 卡片可能比世界界面晚一两秒弹出, 再确认一次才放行
+			SleepCtx(ctx, 2*time.Second)
+			if LabelCheck(ctx, "世界-电量") {
+				LabelClick(ctx, "世界-技能8")
+				return
+			}
+			continue
+		}
+		closeEntryOverlays(ctx)
+		SleepCtx(ctx, time.Second)
+	}
+	// 30s 仍未进入: 交给统一等待(含 60s 卡死宽限)
 	LabelWait(ctx, "世界-电量", 30*time.Second)
 	LabelClick(ctx, "世界-技能8")
 }

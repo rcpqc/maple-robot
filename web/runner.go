@@ -129,6 +129,20 @@ func (r *Runner) StopWaitTimeout(timeout time.Duration) error {
 }
 
 func (r *Runner) run(ctx context.Context) {
+	// 兜底: 后台 goroutine 的未捕获 panic 会终止整个进程(Web 面板一起挂)。
+	// 字符串 panic 是标签等待卡死, 这里再兜一次设备恢复并优雅收尾。
+	defer func() {
+		if v := recover(); v != nil {
+			label, ok := v.(string)
+			if !ok {
+				panic(v) // 真正的 bug, 保留原始 panic
+			}
+			log.Warn(ctx, "运行流程卡死, 执行恢复", "label", label)
+			ix.Recover(ctx)
+			r.finish()
+		}
+	}()
+
 	// 按点击当天生成日志文件 (支持跨天启动)
 	logFile := "logs/" + time.Now().Format(time.DateOnly) + ".log"
 	f, err := os.OpenFile(logFile, os.O_CREATE|os.O_APPEND|os.O_RDWR, os.ModePerm)
@@ -206,13 +220,36 @@ func (r *Runner) run(ctx context.Context) {
 
 		// login / switch role
 		log.Info(ctx, "角色日常开始")
-		if first {
-			// 当前登录角色即为首个待执行角色, 直接进入世界
-			scripts.WaitEnter(ctx)
-			first = false
-		} else {
-			scripts.NextRole(ctx)
-			scripts.WaitEnter(ctx)
+		// 入场/切角色阶段同样调用 LabelWait(WaitEnter/NextRole), 卡死 panic 必须
+		// 在角色循环内接住, 否则会冒泡到 goroutine 顶层把整个进程带崩。
+		// 恢复后 BootToWorld 已回到世界界面, 继续执行当前角色的任务。
+		func() {
+			defer func() {
+				if v := recover(); v != nil {
+					label, ok := v.(string)
+					if !ok {
+						panic(v)
+					}
+					log.Warn(ctx, "入场卡死, 执行恢复", "label", label)
+					recoverCount++
+					recovered := ix.Recover(ctx)
+					if recoverCount >= 2 {
+						log.Info(ctx, "角色日常放弃", "recover", recoverCount, "recovered", recovered)
+						roleAbandoned = true
+					}
+				}
+			}()
+			if first {
+				// 先置位再等入场, 避免入场失败后下一个角色跳过切角色导致串号
+				first = false
+				scripts.WaitEnter(ctx)
+			} else {
+				scripts.NextRole(ctx)
+				scripts.WaitEnter(ctx)
+			}
+		}()
+		if roleAbandoned {
+			continue
 		}
 
 		// collect stats

@@ -45,6 +45,9 @@ var labels = map[string]*Label{
 	// 重启后可能弹出条款同意框, 或登录态丢失停在微信/QQ 授权页
 	"登录-同意条款": {ix.Position{X: 560, Y: 417}, ix.ColorButtonOrange, time.Second},
 	"登录-需要授权": {ix.Position{X: 415, Y: 423}, ix.Color{R: 1, G: 201, B: 115}, 0},
+	// 重启后自动补弹的自动战斗结算窗: 半透明遮罩会把背景像素压暗约 70%
+	"启动-自动战斗结果":    {ix.Position{X: 470, Y: 50}, ix.ColorTitleGray, 0},
+	"启动-自动战斗结果-确定": {ix.Position{X: 592, Y: 485}, ix.ColorButtonOrange, time.Second},
 	// 只用于点击, Color{} 不参与 LabelCheck
 	"登录-点击开始": {ix.Position{X: 480, Y: 330}, ix.Color{}, 2 * time.Second},
 
