@@ -11,29 +11,19 @@ roles:
   - class: 古迹猎人
     script: 210
   - class: 暗隐双刀
-    script: 205
   - class: 火毒魔导师
-    script: 205
 
   # 2
   - class: 战神
-    script: 205
   - class: 龙神
-    script: 205
   - class: 恶魔复仇者
-    script: 205
   - class: 幻影
-    script: 205
   - class: 侠影
-    script: 205
   - class: 恶魔猎手
-    script: 205
   - class: 唤灵斗师
-    script: 205
 
   # 3
   - class: 箭神
-    script: 205
   - class: 机械师
   - class: 墨玄
   - class: 双弩精灵
@@ -62,12 +52,16 @@ roles:
   # 6
   - class: 艾利尔
   - class: 豹弩游侠
+    script: 200
   - class: 狂龙战士
+    script: 200
   - class: 超能力者
+    script: 200
   - class: 御剑骑士
+    script: 200
 
 scripts:
-  # ====== 200 组 (默认) ======
+  # ====== 200 组 ======
   200:
     tasks:
       - name: 送人气
@@ -75,7 +69,7 @@ scripts:
       - name: 领取个人奖励
       - name: 神秘河日常
       - name: 神秘河副本
-        condition: weekday==((index/100-1)%5)+1
+        condition: weekday==(((index/100-1)*7+index%10-1)%5)+1
         options:
           副本名: 艾尔达光谱
       - name: 怪物乐园跳关
@@ -86,9 +80,11 @@ scripts:
       - name: 武陵道场
         condition: weekday>=1 && weekday<=4
       - name: 精英副本
+        condition: weekday>=1 && weekday<=5
         options:
           副本名: 驮狼雪人
       - name: 奈特的金字塔
+        condition: weekday>=1 && weekday<=5
       # - name: 购买委托书
         # condition: weekday==1
         # options:
@@ -98,6 +94,7 @@ scripts:
           最大切换: 2
           最大接受: 3
       - name: 材料副本
+        condition: weekday>=1 && weekday<=5
       - name: 每日领主
         condition: weekday==1 || weekday==4
         options:
@@ -111,7 +108,7 @@ scripts:
       - name: 领取日常奖励
       - name: 领取公会奖励
 
-  # ====== 205 组 ======
+  # ====== 205 组 (默认) ======
   205:
     tasks:
       - name: 送人气
@@ -119,7 +116,7 @@ scripts:
       - name: 领取个人奖励
       - name: 神秘河日常
       - name: 神秘河副本
-        condition: weekday==((index/100-1)%5)+1
+        condition: weekday==(((index/100-1)*7+index%10-1)%5)+1
         options:
           副本名: 饥饿的穆托
       - name: 怪物乐园跳关
@@ -135,9 +132,11 @@ scripts:
       - name: 武陵道场
         condition: weekday>=1 && weekday<=4
       - name: 精英副本
+        condition: weekday>=1 && weekday<=5
         options:
           副本名: 阿勒玛
       - name: 奈特的金字塔
+        condition: weekday>=1 && weekday<=5
       # - name: 购买委托书
         # condition: weekday==1
         # options:
@@ -147,6 +146,7 @@ scripts:
           最大切换: 2
           最大接受: 3
       - name: 材料副本
+        condition: weekday>=1 && weekday<=5
       - name: 每日领主
         condition: weekday==1 || weekday==4
         options:
@@ -168,7 +168,7 @@ scripts:
       - name: 领取个人奖励
       - name: 神秘河日常
       - name: 神秘河副本
-        condition: weekday==((index/100-1)%5)+1
+        condition: weekday==(((index/100-1)*7+index%10-1)%5)+1
         options:
           副本名: 午夜追踪者
       - name: 怪物乐园跳关
@@ -214,7 +214,7 @@ scripts:
       - name: 领取个人奖励
       - name: 神秘河日常
       - name: 神秘河副本
-        condition: weekday==((index/100-1)%5)+1
+        condition: weekday==(((index/100-1)*7+index%10-1)%5)+1
       - name: 怪物乐园
         options:
           经验增益: OK
@@ -257,7 +257,7 @@ scripts:
       - name: 领取个人奖励
       - name: 神秘河日常
       - name: 神秘河副本
-        condition: weekday==((index/100-1)%5)+1
+        condition: weekday==(((index/100-1)*7+index%10-1)%5)+1
       - name: 怪物乐园
         options:
           经验增益: OK
@@ -303,6 +303,8 @@ scripts:
         alias: 特殊宝石副本
         options:
           模式: 特殊
+      - name: 武陵道场
+        condition: weekday>=2 && weekday<=4
       - name: 精英副本
       - name: 金钩海兵王
       - name: 奈特的金字塔

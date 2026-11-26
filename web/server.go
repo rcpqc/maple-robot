@@ -313,7 +313,7 @@ func handleTasks(w http.ResponseWriter, r *http.Request) {
 	case http.MethodGet:
 		script := r.URL.Query().Get("script")
 		if script == "" {
-			script = "200"
+			script = "205"
 		}
 		tasks, err := config.GetScriptTasks(script)
 		if err != nil {
@@ -344,7 +344,7 @@ func handleTasks(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if req.Script == "" {
-			req.Script = "200"
+			req.Script = "205"
 		}
 		config.SetTaskDisabled(req.Script, req.TaskName, req.Disabled)
 		w.Header().Set("Content-Type", "application/json")

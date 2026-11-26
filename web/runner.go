@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -155,6 +156,17 @@ func (r *Runner) run(ctx context.Context) {
 
 	baseLogger := log.New(io.MultiWriter(os.Stdout, f, r.logHub))
 
+	// 无论正常跑完、中途停止还是恢复失败, 都在本轮结束时生成日报。
+	// 显式传日期: 跨天挂机时 analyze 默认按当前日期会找错文件。
+	// 失败必须记日志, 之前 .Run() 静默忽略错误导致 csv 长期缺失无人发现。
+	defer func() {
+		outFile := strings.TrimSuffix(logFile, ".log") + ".csv"
+		out, err := exec.Command("./bin/analyze", "-logfile", logFile, "-outfile", outFile).CombinedOutput()
+		if err != nil {
+			baseLogger.Warn("生成日报失败", "err", err, "output", string(out))
+		}
+	}()
+
 	// 每次启动重新加载角色 (支持跨天/热更新 scripts.yaml)
 	roles, err := config.LoadRoles()
 	if err != nil {
@@ -206,7 +218,7 @@ func (r *Runner) run(ctx context.Context) {
 
 		// load script
 		if role.Script == "" {
-			role.Script = "200"
+			role.Script = "205"
 		}
 		if role.Script == "skip" {
 			log.Info(ctx, "角色跳过", "script", "skip")
@@ -331,7 +343,6 @@ func (r *Runner) run(ctx context.Context) {
 
 	// all done
 	scripts.Exit(ctx)
-	exec.Command("./bin/analyze").Run()
 	r.finish()
 }
 

@@ -40,7 +40,7 @@ func LoadRoles() ([]*Role, error) {
 // LoadScript 从 scripts.yaml 中按 key 加载脚本.
 func LoadScript(key string) (*Script, error) {
 	if key == "" {
-		key = "200"
+		key = "205"
 	}
 	f, err := loadScriptsFile()
 	if err != nil {
