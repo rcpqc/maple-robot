@@ -269,7 +269,7 @@ var labels = map[string]*Label{
 	// 神秘河副本
 	"神秘河副本-快速组队":      {ix.Position{X: 800, Y: 500}, ix.ColorButtonOrange, time.Second},
 	"神秘河副本-快速组队-入场确认": {ix.Position{X: 550, Y: 400}, ix.ColorButtonOrange, time.Second},
-	"神秘河副本-副本结算-退出":   {ix.Position{X: 250, Y: 420}, ix.ColorButtonBlue, 5 * time.Second},
+	"神秘河副本-副本结算-退出":   {ix.Position{X: 250, Y: 500}, ix.ColorButtonBlue, 5 * time.Second},
 	// 神秘河副本列表 (安哈因防御战需先向右滑动才能看到)
 	"神秘河副本-艾尔达光谱": {ix.Position{X: 130, Y: 120}, ix.Color{}, time.Second},
 	"神秘河副本-饥饿的穆托": {ix.Position{X: 370, Y: 120}, ix.Color{}, time.Second},
