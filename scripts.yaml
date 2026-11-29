@@ -223,6 +223,8 @@ scripts:
           地区数: 3
       - name: 神秘河副本
         condition: weekday==((((index/100-1)*7+index%10-1)/8)%5)+1
+        options:
+          副本名: 午夜追踪者
       - name: 怪物乐园
         options:
           经验增益: OK
@@ -268,6 +270,8 @@ scripts:
           地区数: 3
       - name: 神秘河副本
         condition: weekday==((((index/100-1)*7+index%10-1)/8)%5)+1
+        options:
+          副本名: 午夜追踪者
       - name: 怪物乐园
         options:
           经验增益: OK
