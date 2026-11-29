@@ -537,8 +537,21 @@ func smhrc(ctx context.Context) {
 	LabelWait(ctx, "任务-设定", 5*time.Second)
 	LabelClick(ctx, "任务-每日任务")
 	LabelWaitClick(ctx, "任务-进行", 5*time.Second)
-	LabelWaitClick(ctx, "任务-进行-立即完成", 5*time.Second)
+	LabelWait(ctx, "任务-进行-立即完成", 5*time.Second)
+	// 勾选地区: 200级1个, 205级2个, 210级3个; 游戏会保留上次选择, 升级后不会自动补选
+	areas := 1
+	if v := config.GetTaskOptions(ctx, "地区数"); v != "" {
+		if n, err := strconv.Atoi(v); err == nil && n > 0 {
+			areas = n
+		}
+	}
+	for i := 1; i <= areas; i++ {
+		if name := fmt.Sprintf("任务-进行-地区%d号", i); !LabelColor(ctx, name).Equals(ix.ColorButtonYellow) {
+			LabelClick(ctx, name)
+		}
+	}
 	log.Info(ctx, "任务入场")
+	LabelWaitClick(ctx, "任务-进行-立即完成", 5*time.Second)
 	BackWorld(ctx)
 }
 

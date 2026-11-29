@@ -143,6 +143,10 @@ var labels = map[string]*Label{
 	"任务-放弃":      {ix.Position{X: 675, Y: 500}, ix.ColorButtonBlue, 2 * time.Second},
 	"任务-进行":      {ix.Position{X: 815, Y: 500}, ix.ColorButtonOrange, 2 * time.Second},
 	"任务-进行-立即完成": {ix.Position{X: 280, Y: 415}, ix.ColorButtonOrange, 2 * time.Second},
+	// 神秘河每日任务: 地区列表 (选中为黄色, 未选中为白色)
+	"任务-进行-地区1号": {ix.Position{X: 330, Y: 267}, ix.ColorButtonYellow, 500 * time.Millisecond},
+	"任务-进行-地区2号": {ix.Position{X: 330, Y: 316}, ix.ColorButtonYellow, 500 * time.Millisecond},
+	"任务-进行-地区3号": {ix.Position{X: 330, Y: 363}, ix.ColorButtonYellow, 500 * time.Millisecond},
 
 	// 邮箱
 	"邮箱-通用": {ix.Position{X: 143, Y: 101}, ix.Color{R: 238, G: 117, B: 70}, time.Second},

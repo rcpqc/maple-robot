@@ -68,6 +68,8 @@ scripts:
       - name: 公会签到
       - name: 领取个人奖励
       - name: 神秘河日常
+        options:
+          地区数: 1
       - name: 神秘河副本
         condition: weekday==((((index/100-1)*7+index%10-1)/8)%5)+1
         options:
@@ -115,6 +117,8 @@ scripts:
       - name: 公会签到
       - name: 领取个人奖励
       - name: 神秘河日常
+        options:
+          地区数: 2
       - name: 神秘河副本
         condition: weekday==((((index/100-1)*7+index%10-1)/8)%5)+1
         options:
@@ -167,6 +171,8 @@ scripts:
       - name: 公会签到
       - name: 领取个人奖励
       - name: 神秘河日常
+        options:
+          地区数: 3
       - name: 神秘河副本
         condition: weekday==((((index/100-1)*7+index%10-1)/8)%5)+1
         options:
@@ -213,6 +219,8 @@ scripts:
       - name: 公会签到
       - name: 领取个人奖励
       - name: 神秘河日常
+        options:
+          地区数: 3
       - name: 神秘河副本
         condition: weekday==((((index/100-1)*7+index%10-1)/8)%5)+1
       - name: 怪物乐园
@@ -256,6 +264,8 @@ scripts:
       - name: 公会签到
       - name: 领取个人奖励
       - name: 神秘河日常
+        options:
+          地区数: 3
       - name: 神秘河副本
         condition: weekday==((((index/100-1)*7+index%10-1)/8)%5)+1
       - name: 怪物乐园
