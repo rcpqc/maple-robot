@@ -188,9 +188,9 @@ func (r *Runner) run(ctx context.Context) {
 	first := true
 
 	for i, role := range roles {
-		// 每个角色最多允许两次卡死恢复, 第二次恢复后放弃该角色
+		// 每个角色最多允许两次卡死恢复, 第二次恢复后结束挂机(不再切换角色)
 		recoverCount := 0
-		roleAbandoned := false
+		stopRun := false
 		select {
 		case <-ctx.Done():
 			r.finish()
@@ -246,8 +246,8 @@ func (r *Runner) run(ctx context.Context) {
 					recoverCount++
 					recovered := ix.Recover(ctx)
 					if recoverCount >= 2 {
-						log.Info(ctx, "角色日常放弃", "recover", recoverCount, "recovered", recovered)
-						roleAbandoned = true
+						log.Info(ctx, "恢复次数超限, 结束挂机", "recover", recoverCount, "recovered", recovered)
+						stopRun = true
 					}
 				}
 			}()
@@ -260,8 +260,9 @@ func (r *Runner) run(ctx context.Context) {
 				scripts.WaitEnter(ctx)
 			}
 		}()
-		if roleAbandoned {
-			continue
+		if stopRun {
+			r.finish()
+			return
 		}
 
 		// collect stats
@@ -310,23 +311,24 @@ func (r *Runner) run(ctx context.Context) {
 						recoverCount++
 						recovered := ix.Recover(ctx)
 						if recoverCount >= 2 {
-							log.Info(ctx, "角色日常放弃", "recover", recoverCount, "recovered", recovered)
-							roleAbandoned = true
+							log.Info(ctx, "恢复次数超限, 结束挂机", "recover", recoverCount, "recovered", recovered)
+							stopRun = true
 						}
 					}
 				}()
 				task.Execute(ctx)
 			}()
-			if roleAbandoned {
+			if stopRun {
 				break
 			}
 		}
 
-		if roleAbandoned {
+		if stopRun {
 			r.mu.Lock()
 			r.currentTask = ""
 			r.mu.Unlock()
-			continue
+			r.finish()
+			return
 		}
 
 		r.mu.Lock()
