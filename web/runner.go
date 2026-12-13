@@ -188,7 +188,7 @@ func (r *Runner) run(ctx context.Context) {
 	first := true
 
 	for i, role := range roles {
-		// 每个角色最多允许两次卡死恢复, 第二次恢复后结束挂机(不再切换角色)
+		// 每个角色最多允许三次卡死恢复, 第三次恢复后结束挂机(不再切换角色)
 		recoverCount := 0
 		stopRun := false
 		select {
@@ -245,7 +245,7 @@ func (r *Runner) run(ctx context.Context) {
 					log.Warn(ctx, "入场卡死, 执行恢复", "label", label)
 					recoverCount++
 					recovered := ix.Recover(ctx)
-					if recoverCount >= 2 {
+					if recoverCount > 2 {
 						log.Info(ctx, "恢复次数超限, 结束挂机", "recover", recoverCount, "recovered", recovered)
 						stopRun = true
 					}
@@ -310,7 +310,7 @@ func (r *Runner) run(ctx context.Context) {
 						log.Info(ctx, "任务放弃", "task", task.Key(), "reason", "卡死恢复")
 						recoverCount++
 						recovered := ix.Recover(ctx)
-						if recoverCount >= 2 {
+						if recoverCount > 2 {
 							log.Info(ctx, "恢复次数超限, 结束挂机", "recover", recoverCount, "recovered", recovered)
 							stopRun = true
 						}

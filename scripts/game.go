@@ -586,14 +586,14 @@ func smhfb(ctx context.Context) {
 	}
 	LabelWaitClick(ctx, "神秘河副本-快速组队", 5*time.Second)
 	LabelWaitClick(ctx, "神秘河副本-快速组队-入场确认", 5*time.Second)
-	LabelWait(ctx, "副本-退出", 120*time.Second)
+	LabelWait(ctx, "副本-退出", 600*time.Second)
 	log.Info(ctx, "任务入场")
 	// 午夜追踪者结算界面的退出按钮位置不同
 	quit := "神秘河副本-副本结算-退出"
 	if fbName == "午夜追踪者" {
 		quit = "神秘河副本-副本结算-退出2"
 	}
-	LabelWaitClick(ctx, quit, 300*time.Second)
+	LabelWaitClick(ctx, quit, 600*time.Second)
 	BackWorld(ctx)
 }
 
