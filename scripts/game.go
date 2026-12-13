@@ -448,6 +448,11 @@ func wtyb(ctx context.Context) {
 	LabelWaitClick(ctx, "世界-导航", 5*time.Second)
 	LabelWait(ctx, "导航-关闭", 5*time.Second)
 	LabelClick(ctx, "导航-委托")
+	if LabelColor(ctx, "委托-切换").Equals(ix.ColorButtonDisable) {
+		log.Info(ctx, "任务放弃", "label", "委托-切换", "reason", "入口按钮不可用")
+		BackWorld(ctx)
+		return
+	}
 	LabelWait(ctx, "委托-切换", 5*time.Second)
 	maxChange, _ := strconv.ParseInt(config.GetTaskOptions(ctx, "最大切换"), 10, 64)
 	maxChange = min(max(maxChange, 0), 5)
